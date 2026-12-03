@@ -2,6 +2,10 @@
 
 GitHub Pages용 Next.js·TypeScript 사이트입니다. 분야별 장비 검색, 최대 3종의 사양 비교, 관심 장비 저장, 이용 안내 및 로그인 없는 이용 신청을 제공합니다. 관심 장비는 방문자가 사용 중인 브라우저에 저장합니다.
 
+## 화면 디자인
+
+[GetDesign의 IBM 디자인 참고 자료](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ibm/DESIGN.md)에서 4px 간격 체계, 얇은 경계선, 단일 강조색 원칙을 참고했습니다. 포항테크노파크 화면에는 청록색과 Pretendard Variable을 사용합니다.
+
 ## 로컬 실행
 
 Node.js 24 환경에서 `npm ci` 후 `npm run dev`를 실행합니다. `npm run build`가 정적 배포 파일을 `out/`에 생성합니다. 두 명령 모두 장비 DB를 먼저 만듭니다.
