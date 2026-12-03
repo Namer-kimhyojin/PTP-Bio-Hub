@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ArrowRight, FlaskConical } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { assetPath } from "../lib/catalog";
 
 const navigation = [
   { href: "/", label: "홈" },
@@ -13,8 +15,8 @@ const navigation = [
 function Brand() {
   return (
     <Link href="/" className="brand" aria-label="포항테크노파크 바이오 장비지원 홈">
-      <span className="brand-icon"><FlaskConical size={23} strokeWidth={1.8} aria-hidden="true" /></span>
-      <span className="brand-text"><strong>포항테크노파크</strong><span>바이오 장비지원</span></span>
+      <Image className="brand-logo" src={assetPath("/images/ptp-wordmark.png")} width={1273} height={220} alt="" />
+      <span className="brand-service">바이오 장비지원</span>
     </Link>
   );
 }
