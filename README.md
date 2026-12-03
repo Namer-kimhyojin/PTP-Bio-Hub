@@ -1,10 +1,10 @@
-# 포항테크노파크 바이오 장비지원
+# PTP Bio Open-Lab
 
 GitHub Pages용 Next.js·TypeScript 사이트입니다. 분야별 장비 검색, 최대 3종의 사양 비교, 관심 장비 저장, 이용 안내 및 로그인 없는 이용 신청을 제공합니다. 관심 장비는 방문자가 사용 중인 브라우저에 저장합니다.
 
 ## 화면 디자인
 
-[GetDesign의 IBM 디자인 참고 자료](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ibm/DESIGN.md)에서 4px 간격 체계, 얇은 경계선, 단일 강조색 원칙을 참고했습니다. 포항테크노파크 화면에는 청록색과 Pretendard Variable을 사용합니다.
+[GetDesign의 IBM 디자인 참고 자료](https://github.com/VoltAgent/awesome-design-md/blob/main/design-md/ibm/DESIGN.md)에서 4px 간격 체계, 얇은 경계선, 단일 강조색 원칙을 참고했습니다. 화면에는 남색과 밝은 회색을 중심으로 Pretendard Variable을 사용합니다. 서비스 심볼은 열린 원과 잎을 모티프로 하며, 재단 서명은 하단 운영기관에 표시합니다.
 
 ## 로컬 실행
 
@@ -24,6 +24,12 @@ Node.js 24 환경에서 `npm ci` 후 `npm run dev`를 실행합니다. `npm run 
 4. 테스트 신청을 제출하고 Formspree 수신 기록과 담당자 메일함을 확인합니다. 신청 시 사이트에 개인정보가 저장되는 대신 폼 서비스가 입력값을 처리하고 이메일로 알려줍니다. 페이지의 접수 화면은 Formspree가 요청을 수락했음을 나타냅니다.
 
 폼 ID가 없으면 입력 화면에 연결 대기 상태가 표시되고 제출 버튼이 비활성화됩니다.
+
+## 공동연구 제안 수신함
+
+1. Formspree에 **공동연구 제안 전용 폼**을 별도로 생성합니다. 수신함의 목록·본문 열람은 Formspree에 로그인하고 해당 프로젝트 접근 권한을 받은 운영 담당자만 할 수 있도록 멤버 및 이메일 알림 대상을 설정합니다.
+2. GitHub Actions의 저장소 변수 `NEXT_PUBLIC_PROPOSAL_FORMSPREE_FORM_ID`에 전용 폼 ID를 등록하고 사이트를 다시 배포합니다. 장비 이용 신청과 같은 ID를 사용하면 제안 제출 버튼이 비활성화됩니다.
+3. 공개 페이지는 제출 요청만 보냅니다. 목록·본문 조회 링크, 관리 API 키, 개인 정보는 정적 빌드에 포함되지 않습니다. 테스트 제안이 전용 수신함에 들어오고 비인가 계정에서는 목록을 열람할 수 없는지 확인합니다.
 
 ## GitHub Pages 배포
 

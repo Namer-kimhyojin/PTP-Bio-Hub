@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, ClipboardList, FlaskConical, Microscope, ScanLine, Search, SendHorizontal, TestTubes } from "lucide-react";
 import { EquipmentCard } from "../components/equipment-card";
 import { SearchForm } from "../components/search-form";
@@ -23,17 +24,21 @@ export default function Home() {
   const equipment = listEquipment();
   return (
     <>
-      <section className="hero" style={{ backgroundImage: `linear-gradient(90deg, #071d2c 0%, #082737d9 37%, #07253635 78%), url(${assetPath("/images/hero.webp")})` }}>
+      <section className="hero">
         <div className="container hero-content">
-          <p className="hero-label"><span aria-hidden="true" /> 포항테크노파크 바이오 장비지원</p>
-          <h1>연구에 필요한 바이오 장비,<br />한 곳에서 찾으세요.</h1>
-          <p className="hero-description">바이오 공동활용 장비의 정보를 확인하고<br className="mobile-break" /> 이용을 신청할 수 있습니다.</p>
-          <SearchForm />
-          <div className="quick-search">
-            <span>추천 검색</span>
-            {["HPLC", "현미경", "원심분리기"].map((keyword) => (
-              <Link key={keyword} href={`/equipment/?q=${encodeURIComponent(keyword)}`}>{keyword}</Link>
-            ))}
+          <div className="hero-copy">
+            <h1>공동활용 바이오 장비를<br className="hero-break" /> 찾아보세요.</h1>
+            <p className="hero-description">장비 사양과 활용 분야를 비교하고 이용을 신청할 수 있습니다.</p>
+            <SearchForm />
+            <div className="quick-search">
+              <span>추천 검색</span>
+              {["HPLC", "현미경", "원심분리기"].map((keyword) => (
+                <Link key={keyword} href={`/equipment/?q=${encodeURIComponent(keyword)}`}>{keyword}</Link>
+              ))}
+            </div>
+          </div>
+          <div className="hero-image">
+            <Image src={assetPath("/images/hero.webp")} alt="" fill sizes="(max-width: 760px) 100vw, 560px" loading="eager" fetchPriority="high" />
           </div>
         </div>
       </section>

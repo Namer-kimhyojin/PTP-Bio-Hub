@@ -30,6 +30,7 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_FORMSPREE_FORM_ID: ${{ vars.NEXT_PUBLIC_FORMSPREE_FORM_ID }}
+          NEXT_PUBLIC_PROPOSAL_FORMSPREE_FORM_ID: ${{ vars.NEXT_PUBLIC_PROPOSAL_FORMSPREE_FORM_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -49,12 +50,15 @@ jobs:
         run: |
           base="${SITE_URL%/}"
           curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 5 --max-time 15 "$base/" -o "$RUNNER_TEMP/ptp-home.html"
+          grep -Fq 'PTP Bio Open-Lab' "$RUNNER_TEMP/ptp-home.html"
           grep -Fq '분야별 장비 찾기' "$RUNNER_TEMP/ptp-home.html"
           grep -Fq '/images/ptp-wordmark.png' "$RUNNER_TEMP/ptp-home.html"
-          grep -Fq '/images/ptp-symbol.png' "$RUNNER_TEMP/ptp-home.html"
+          grep -Fq '/images/open-lab-mark.png' "$RUNNER_TEMP/ptp-home.html"
           curl --fail --silent --show-error --location --max-time 15 "$base/images/ptp-wordmark.png" -o /dev/null
-          curl --fail --silent --show-error --location --max-time 15 "$base/images/ptp-symbol.png" -o /dev/null
+          curl --fail --silent --show-error --location --max-time 15 "$base/images/open-lab-mark.png" -o /dev/null
           curl --fail --silent --show-error --location --max-time 15 "$base/equipment/fluorescence-microscope/" -o "$RUNNER_TEMP/ptp-equipment.html"
           grep -Fq 'BIO-DEMO FM-02' "$RUNNER_TEMP/ptp-equipment.html"
           curl --fail --silent --show-error --location --max-time 15 "$base/apply/" -o "$RUNNER_TEMP/ptp-apply.html"
           grep -Fq '장비 이용 신청' "$RUNNER_TEMP/ptp-apply.html"
+          curl --fail --silent --show-error --location --max-time 15 "$base/proposals/" -o "$RUNNER_TEMP/ptp-proposals.html"
+          grep -Fq '공동연구 제안' "$RUNNER_TEMP/ptp-proposals.html"
