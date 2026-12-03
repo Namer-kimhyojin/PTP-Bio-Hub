@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { assetPath, categoryLabel, equipmentName, type Equipment } from "../lib/catalog";
 
-export function EquipmentCard({ item }: { item: Equipment }) {
+export function EquipmentCard({ item, children }: { item: Equipment; children?: React.ReactNode }) {
   return (
     <article className="equipment-card">
       <Link href={`/equipment/${item.slug}/`} className="card-link">
@@ -17,6 +17,7 @@ export function EquipmentCard({ item }: { item: Equipment }) {
           <span className="card-arrow" aria-hidden="true"><ArrowUpRight size={16} /></span>
         </div>
       </Link>
+      {children}
     </article>
   );
 }

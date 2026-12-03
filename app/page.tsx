@@ -1,9 +1,17 @@
 import Link from "next/link";
-import { ArrowRight, ClipboardList, Microscope, Search, SendHorizontal } from "lucide-react";
+import { ArrowRight, ClipboardList, FlaskConical, Microscope, ScanLine, Search, SendHorizontal, TestTubes } from "lucide-react";
 import { EquipmentCard } from "../components/equipment-card";
 import { SearchForm } from "../components/search-form";
-import { assetPath } from "../lib/catalog";
+import { assetPath, categories } from "../lib/catalog";
 import { listEquipment } from "../lib/equipment-db";
+
+const categoryIcons = { chemical: FlaskConical, imaging: Microscope, molecular: ScanLine, preparation: TestTubes };
+const categoryDescriptions = {
+  chemical: "성분 분리와 정성·정량 분석",
+  imaging: "형광 신호와 시료 이미지 관찰",
+  molecular: "분자 특성과 유전 정보 분석",
+  preparation: "분리 및 분석 전 시료 준비",
+};
 
 const steps = [
   { icon: Search, title: "장비 선택", description: "장비명이나 분석 목적에 맞는 장비를 검색합니다." },
@@ -30,13 +38,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="container home-categories" aria-labelledby="categories-title">
+        <div className="section-heading">
+          <div><h2 id="categories-title">분야별 장비 찾기</h2></div>
+          <Link className="text-link" href="/equipment/">전체 장비 <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <div className="category-grid">
+          {categories.map(({ id, label }) => {
+            const Icon = categoryIcons[id];
+            return (
+              <Link key={id} href={`/equipment/?category=${id}`}>
+                <span className="category-icon"><Icon size={22} aria-hidden="true" /></span>
+                <span><strong>{label}</strong><small>{categoryDescriptions[id]}</small></span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+
       <section className="container home-equipment" aria-labelledby="featured-title">
         <div className="section-heading">
           <div>
             <h2 id="featured-title"><Microscope size={25} aria-hidden="true" /> 장비 둘러보기</h2>
             <p>현재 표시된 장비와 사진은 서비스 구성을 위한 예시입니다.</p>
           </div>
-          <Link className="text-link" href="/equipment/">전체 장비 <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <div className="equipment-grid">
           {equipment.slice(0, 4).map((item) => <EquipmentCard key={item.slug} item={item} />)}
@@ -54,6 +80,7 @@ export default function Home() {
               <li key={title}><span className="step-icon"><Icon size={24} aria-hidden="true" /></span><div><h3>{title}</h3><p>{description}</p></div></li>
             ))}
           </ol>
+          <Link href="/guide/#faq" className="text-link guide-faq-link">이용 관련 자주 묻는 질문 <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </section>
     </>

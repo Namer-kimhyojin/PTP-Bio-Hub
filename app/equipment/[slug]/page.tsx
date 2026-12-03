@@ -44,7 +44,10 @@ export default async function EquipmentDetail({ params }: PageProps) {
             {equipment.specifications.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
           <p className="info-note">예시 장비입니다. 실제 보유 여부와 이용 조건은 담당자 확인이 필요합니다.</p>
-          <Link className="button button-primary" href={`/apply/?equipment=${equipment.slug}`}>이 장비 이용 신청 <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div className="detail-actions">
+            <Link className="button button-primary" href={`/apply/?equipment=${equipment.slug}`}>이 장비 이용 신청 <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link className="button button-secondary" href="/guide/#checklist">신청 전 확인</Link>
+          </div>
         </section>
       </div>
     </div>
