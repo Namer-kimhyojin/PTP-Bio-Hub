@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { Footer, Header } from "../components/site-layout";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: { default: "포항테크노파크 바이오 장비지원", template: "%s | 포항테크노파크 바이오 장비지원" },
+  description: "포항테크노파크의 바이오 공동활용 장비를 찾아보고 이용을 문의할 수 있는 장비지원 사이트입니다.",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ko">
+      <body>
+        <a className="skip-link" href="#main">본문 바로가기</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "slug": "liquid-chromatography",
+    "category": "chemical",
+    "name": "고성능 액체 크로마토그래피",
+    "englishName": "High-Performance Liquid Chromatography",
+    "abbreviation": "HPLC",
+    "image": "/images/chromatography.webp",
+    "summary": "혼합물의 성분을 분리하고 정성·정량 분석에 활용하는 장비입니다.",
+    "uses": [
+      "원료 및 제품의 성분 분석",
+      "표준물질 대비 함량 분석",
+      "품질관리 분석"
+    ],
+    "specifications": [
+      [
+        "모델명",
+        "BIO-DEMO LC-01"
+      ],
+      [
+        "유량 범위",
+        "0.1–5.0 mL/min"
+      ],
+      [
+        "검출기",
+        "UV-Vis"
+      ],
+      [
+        "자동 시료 주입",
+        "최대 96 바이알"
+      ]
+    ]
+  },
+  {
+    "slug": "fluorescence-microscope",
+    "category": "imaging",
+    "name": "형광 현미경",
+    "englishName": "Fluorescence Microscope",
+    "abbreviation": "",
+    "image": "/images/microscope.webp",
+    "summary": "형광 표지된 시료의 구조와 신호 분포를 이미지로 관찰합니다.",
+    "uses": [
+      "형광 표지 시료 관찰",
+      "생물학적 시료의 이미지 기록",
+      "이미지 비교 분석"
+    ],
+    "specifications": [
+      [
+        "모델명",
+        "BIO-DEMO FM-02"
+      ],
+      [
+        "대물렌즈 배율",
+        "4×, 10×, 20×, 40×"
+      ],
+      [
+        "광원",
+        "LED"
+      ],
+      [
+        "카메라",
+        "5 MP 디지털 카메라"
+      ]
+    ]
+  },
+  {
+    "slug": "thermal-cycler",
+    "category": "molecular",
+    "name": "유전자 증폭기",
+    "englishName": "Thermal Cycler",
+    "abbreviation": "PCR",
+    "image": "/images/cycler.webp",
+    "summary": "온도 순환을 자동으로 제어하는 분자분석용 장비입니다.",
+    "uses": [
+      "분자분석 연구 지원",
+      "교육 및 실습"
+    ],
+    "specifications": [
+      [
+        "모델명",
+        "BIO-DEMO TC-03"
+      ],
+      [
+        "블록 용량",
+        "96웰"
+      ],
+      [
+        "블록 설정 온도",
+        "4–99 °C"
+      ],
+      [
+        "디스플레이",
+        "7인치 터치스크린"
+      ]
+    ]
+  },
+  {
+    "slug": "refrigerated-centrifuge",
+    "category": "preparation",
+    "name": "냉장 원심분리기",
+    "englishName": "Refrigerated Centrifuge",
+    "abbreviation": "",
+    "image": "/images/centrifuge.webp",
+    "summary": "온도를 제어하며 밀도 차이에 따라 시료를 분리하는 데 활용합니다.",
+    "uses": [
+      "분석 전 시료 전처리",
+      "온도에 민감한 시료의 분리",
+      "연구용 시료 준비"
+    ],
+    "specifications": [
+      [
+        "모델명",
+        "BIO-DEMO CF-04"
+      ],
+      [
+        "최대 회전 속도",
+        "15,000 rpm"
+      ],
+      [
+        "온도 설정 범위",
+        "−10–40 °C"
+      ],
+      [
+        "로터 예시",
+        "24 × 1.5/2.0 mL"
+      ]
+    ]
+  }
+]
